@@ -4,14 +4,12 @@
 #include "Element.H"
 #include "Attr.H"
 #include "Text.H"
-
+#include "StateInterface.H"
 Builder::Builder()
-{
-	
+{	
 }
 Builder::~Builder()
 {
-
 }
 Builder& Builder::GetInstance()
 {
@@ -40,27 +38,12 @@ void Builder::AddElement(std::string elementName)
 }
 void Builder::AddElement(XMLToken token)
 {
-	dom::Node* newNode;
-	if (currentNodeHierarchy.empty())
-	{
-		newNode = currentDocument->createElement(token.getToken());
-		currentDocument->appendChild(newNode);
-	}
-	else
-	{
-		newNode = currentDocument->createProxyElement(token);
-		currentNodeHierarchy.top()->appendChild(newNode);
-	}
-	currentNodeHierarchy.push(newNode);
+	currentState->AddElement(token);	
 }
 void Builder::CloseElement()
-{
-	auto proxy = dynamic_cast<dom::ProxyElement*>(currentNodeHierarchy.top());
-	if (proxy && !proxy->IsInitialized())
-	{
-		proxy->AddPendingToken(XMLToken("", XMLToken::TokenTypes::TAG_CLOSE_START));
-	}	
-	currentNodeHierarchy.pop();
+{	
+	currentState->CloseElement();
+	Context::CloseElement();
 }
 void Builder::AddAndCloseElement(std::string elementName)
 {
@@ -68,8 +51,8 @@ void Builder::AddAndCloseElement(std::string elementName)
 }
 void Builder::AddAndCloseElement(XMLToken token)
 {
-	AddElement(token);
-	CloseElement();
+	currentState->AddElement(token);
+	CloseElement();	
 }
 void Builder::AddAttribute(std::string attributeName)
 {
@@ -77,25 +60,7 @@ void Builder::AddAttribute(std::string attributeName)
 }
 void Builder::AddAttribute(XMLToken token)
 {
-	if (!currentNodeHierarchy.empty())
-	{
-		auto currentTop = currentNodeHierarchy.top();
-		auto proxy = dynamic_cast<dom::ProxyElement*>(currentTop);
-		if (proxy && proxy->IsInitialized())
-		{
-			auto element = dynamic_cast<dom::Element*>(proxy);
-			if (element)
-			{
-				auto newAttribute = currentDocument->createAttribute(token.getToken());
-				element->setAttributeNode(newAttribute);
-				currentNodeHierarchy.push(newAttribute);
-			}
-		}
-		else
-		{
-			proxy->AddPendingToken(token);
-		}
-	}
+	currentState->AddAttribute(token);
 }
 void Builder::SetAttributeValue(std::string attributeValue)
 {
@@ -103,43 +68,16 @@ void Builder::SetAttributeValue(std::string attributeValue)
 }
 void Builder::SetAttributeValue(XMLToken token)
 {
-	if (!currentNodeHierarchy.empty())
-	{
-		auto currentTop = currentNodeHierarchy.top();
-		auto proxy = dynamic_cast<dom::ProxyElement*>(currentTop);
-		if (proxy && !proxy->IsInitialized())
-		{
-			proxy->AddPendingToken(token);
-		}
-		else 
-		{
-			currentNodeHierarchy.top()->setNodeValue(token.getToken());
-			currentNodeHierarchy.pop();
-		}
-		
-	}
+	currentState->SetAttributeValue(token);
 }
 
 void Builder::AddText(std::string textValue)
 {
-	SetAttributeValue(XMLToken(textValue, XMLToken::TokenTypes::VALUE));
+	AddText(XMLToken(textValue, XMLToken::TokenTypes::VALUE));
 }
 void Builder::AddText(XMLToken token)
 {
-	if (!currentNodeHierarchy.empty())
-	{
-		auto currentTop = currentNodeHierarchy.top();
-		auto proxy = dynamic_cast<dom::ProxyElement*>(currentTop);
-		if (proxy && !proxy->IsInitialized())
-		{
-			proxy->AddPendingToken(token);
-		}
-		else
-		{
-			auto newText = currentDocument->createTextNode(token.getToken());
-			currentTop->appendChild(newText);
-		}
-	}
+	currentState->AddText(token);
 }
 dom::Document* Builder::ConstructDom()
 {

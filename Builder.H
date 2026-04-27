@@ -1,15 +1,10 @@
 #pragma once
+#include <string>
+#include "Context.H"
 
-#include <memory>
-#include <stack>
-#include "Document.H"
-#include "XMLTokenizer.H"
-
-class Builder
+class Builder : public virtual Context
 {
-private:
-	dom::Document* currentDocument{ nullptr };
-	std::stack<dom::Node*> currentNodeHierarchy;	
+private:	
 	Builder();	
 public:	
 	static Builder& GetInstance();
@@ -19,15 +14,15 @@ public:
 	void SetDocument(dom::Document* document);
 	void SetCurrentElement(dom::Node* newNode);
 	void AddElement(std::string elementName);
-	void AddElement(XMLToken token);
-	void CloseElement();
+	virtual void AddElement(XMLToken token) override;
+	virtual void CloseElement() override;
 	void AddAndCloseElement(std::string elementName);
-	void AddAndCloseElement(XMLToken token);	
+	void AddAndCloseElement(XMLToken token);
 	void AddAttribute(std::string attributeName);
-	void AddAttribute(XMLToken token);
+	virtual void AddAttribute(XMLToken token) override;
 	void SetAttributeValue(std::string attributeValue);
-	void SetAttributeValue(XMLToken token);
+	virtual void SetAttributeValue(XMLToken token) override;
 	void AddText(std::string textValue);
-	void AddText(XMLToken token);
+	virtual void AddText(XMLToken token) override;
 	dom::Document* ConstructDom();
 };

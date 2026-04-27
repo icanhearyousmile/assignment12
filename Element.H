@@ -1,9 +1,9 @@
 #pragma once
 
-#include <string>
-
 #include "Node.H"
+#include "ComponentInterface.H"
 #include "NamedNodeMap.H"
+#include <string>
 
 namespace dom
 {
@@ -12,7 +12,7 @@ namespace dom
 	class Document;
 	class ElementImpl;
 
-	class Element : public virtual Node
+	class Element : public virtual Node, public virtual ComponentInterface
 	{
 	private:
 		std::unique_ptr<ElementImpl> impl;
@@ -33,5 +33,6 @@ namespace dom
 
 		virtual dom::NamedNodeMap *	getAttributes();
 		virtual bool			hasAttributes();
+		virtual void Accept(VisitorInterface* visitor) override;
 	};
 };

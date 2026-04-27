@@ -1,5 +1,5 @@
 #include "Attr.H"
-
+#include "VisitorInterface.H"
 #include "AttrImpl.H"
 namespace dom
 {
@@ -36,5 +36,10 @@ namespace dom
 	dom::Element* Attr::getOwnerElement(void)
 	{
 		return impl->getOwnerElement();
+	}
+
+	void Attr::Accept(VisitorInterface* visitor)
+	{
+		visitor->VisitAttribute(this);
 	}
 }

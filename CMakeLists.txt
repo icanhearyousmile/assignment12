@@ -44,4 +44,22 @@ target_sources(Patterns PUBLIC
 	ProxyElementImpl.C
 	DOMException.C
 	DOMException.H
+	VisitorInterface.H
+	VisitorInterface.C
+	ComponentInterface.H
+	ComponentInterface.C
+	ConcreteVisitor.H
+	ConcreteVisitor.C
+	ConcreteVisitorMinimal.H
+	ConcreteVisitorMinimal.C
+	StateInterface.H
+	StateInterface.C
+	Context.H
+	Context.C
+	InsideElementState.H
+	InsideElementState.C
+	InsideAttrState.H
+	InsideAttrState.C
+	StartingState.H
+	StartingState.C
 	)

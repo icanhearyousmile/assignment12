@@ -111,7 +111,7 @@ void testSerializer(int argc, char** argv)
 	builder.CloseElement();
 
 	builder.AddAndCloseElement("element");
-
+	
 	builder.AddElement("element");
 	builder.AddAttribute("attribute");
 	builder.SetAttributeValue("attribute value");
@@ -119,7 +119,7 @@ void testSerializer(int argc, char** argv)
 	builder.SetAttributeValue("attribute2 value");
 	builder.AddText("Element Value");
 	builder.CloseElement();
-
+	
 	builder.AddAndCloseElement("element");
 	builder.ConstructDom();
 	//dom::Element *	root		= document->createElement("document");

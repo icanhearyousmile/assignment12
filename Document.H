@@ -1,8 +1,9 @@
 #pragma once
 
-#include <string>
 #include "XMLTokenizer.H"
 #include "Node.H"
+#include "ComponentInterface.H"
+#include <string>
 
 namespace dom
 {	
@@ -11,7 +12,7 @@ namespace dom
 	class Attr;
 	class DocumentImpl;
 
-	class Document : public virtual Node
+	class Document : public virtual Node, public virtual ComponentInterface
 	{
 	private:
 		std::unique_ptr<DocumentImpl> impl;
@@ -23,6 +24,7 @@ namespace dom
 		virtual Text* createTextNode(const std::string & data);
 		virtual Attr* createAttribute(const std::string & name);
 		virtual Element* getDocumentElement();
+		virtual void Accept(VisitorInterface* visitor) override;
 	};
 };
 

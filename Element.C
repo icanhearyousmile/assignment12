@@ -2,6 +2,7 @@
 #include "ElementImpl.H"
 #include "Attr.H"
 #include "Document.H"
+#include "VisitorInterface.H"
 namespace dom
 {
 	Element::Element(Document* document) : Node("", Node::NodeType::ELEMENT_NODE, document)
@@ -68,5 +69,9 @@ namespace dom
 	bool Element::hasAttributes()
 	{
 		return impl->hasAttributes();
+	}
+	void Element::Accept(VisitorInterface* visitor)
+	{
+		visitor->VisitElement(this);
 	}
 }

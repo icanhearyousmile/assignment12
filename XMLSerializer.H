@@ -1,27 +1,18 @@
 #pragma once
-
-#include <string>
-#include <fstream>
-#include <ios>
-
 #include "Node.H"
 
+namespace dom
+{
+	class VisitorInterface;
+}
 class XMLSerializer
 {
-private:
-	std::fstream file;
-	int indentationLevel;
 protected:
-	virtual void serializeDocument(dom::Node* node);
-	virtual void serializeElement(dom::Node* node);
-	virtual void serializeAttribute(dom::Node* node);
-	virtual void serializeText(dom::Node* node);
-	virtual void serializeNewline();
-	virtual void serializeIndentation();
-	virtual void serializeAttributeSpace();
+	std::unique_ptr<dom::VisitorInterface> visitor;
+	XMLSerializer();
 public:
-	XMLSerializer(const std::string & filename) : indentationLevel(0), file(filename.c_str(), std::ios_base::out)	{}
-	virtual ~XMLSerializer() {}
+	XMLSerializer(const std::string& filename);
+	virtual ~XMLSerializer();
 
 	virtual void serialize(dom::Node * node);
 	
@@ -29,11 +20,7 @@ public:
 
 class XMLSerializerMinimal : public virtual XMLSerializer
 {
-protected:
-	void serializeNewline() override {};
-	void serializeIndentation() override {};
-	void serializeAttributeSpace() override {};
 public:
-	XMLSerializerMinimal(const std::string& filename) : XMLSerializer(filename) {}
-	virtual ~XMLSerializerMinimal() {}	
+	XMLSerializerMinimal(const std::string& filename);
+	virtual ~XMLSerializerMinimal();
 };

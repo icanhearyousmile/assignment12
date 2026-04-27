@@ -1,5 +1,6 @@
 #include "Document.H"
 #include "DocumentImpl.H"
+#include "VisitorInterface.H"
 #include <memory>
 namespace dom
 {
@@ -35,5 +36,9 @@ namespace dom
 	Element* Document::getDocumentElement()
 	{
 		return impl->getDocumentElement();
+	}
+	void Document::Accept(VisitorInterface* visitor)
+	{
+		visitor->VisitDocument(this);
 	}
 }

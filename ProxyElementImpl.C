@@ -3,6 +3,7 @@
 #include "Node.H"
 #include "TokenDirector.H"
 #include "Element.H"
+#include "VisitorInterface.H"
 
 namespace dom
 {
@@ -53,5 +54,13 @@ namespace dom
 		{
 			pendingTokens.pop();
 		}
+	}
+	void ProxyElementImpl::Accept(VisitorInterface* visitor)
+	{
+		if (!initialized)
+		{
+			TokenDirector::HydrateNode(pimplOuter);
+		}
+		dynamic_cast<dom::Element*>(pimplOuter)->Accept(visitor);
 	}
 }

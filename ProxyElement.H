@@ -24,5 +24,6 @@ namespace dom
 		virtual const std::string& getTagName();
 		virtual std::queue<XMLToken>& GetPendingTokens();
 		virtual void ClearPendingTokens();
+		virtual void Accept(VisitorInterface* visitor) override;
 	};
 };

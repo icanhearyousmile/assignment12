@@ -43,4 +43,15 @@ namespace dom
 	{
 		impl->ClearPendingTokens();
 	}
+	void ProxyElement::Accept(VisitorInterface* visitor)
+	{
+		if (!impl->IsInitialized())
+		{
+			impl->Accept(visitor);
+		}
+		else
+		{
+			Element::Accept(visitor);
+		}
+	}	
 }
